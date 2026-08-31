@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FLEXPLAN — VITALITY DARK THEME DESIGN SYSTEM
+   Dark, energetic fitness app aesthetic
+   Primary: #FF4500 (orange-red), Background: #0D0D0F
+   ============================================================ */
+
+:root {
+  --bg-primary: #0D0D0F;
+  --bg-secondary: #141416;
+  --bg-card: #1A1A1E;
+  --bg-card-hover: #202026;
+  --bg-elevated: #222228;
+  --bg-dot: #1A1A1E;
+
+  --accent: #FF4500;
+  --accent-light: #FF6B35;
+  --accent-dark: #CC3700;
+  --accent-glow: rgba(255, 69, 0, 0.25);
+  --accent-glow-soft: rgba(255, 69, 0, 0.12);
+
+  --teal: #00D4AA;
+  --teal-glow: rgba(0, 212, 170, 0.2);
+  --blue: #4A9EFF;
+  --blue-glow: rgba(74, 158, 255, 0.2);
+  --green: #22C55E;
+  --green-glow: rgba(34, 197, 94, 0.2);
+  --yellow: #EAB308;
+  --purple: #A855F7;
+
+  --text-primary: #F0F0F2;
+  --text-secondary: #8A8A99;
+  --text-muted: #5A5A6A;
+  --text-accent: #FF4500;
+
+  --border: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(255, 69, 0, 0.3);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Dot grid background */
+.dot-bg {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.text-h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; }
+.text-h2 { font-size: clamp(20px, 3.5vw, 28px); font-weight: 700; line-height: 1.2; }
+.text-h3 { font-size: 17px; font-weight: 700; }
+.text-body { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.text-caption { font-size: 12px; color: var(--text-muted); }
+.text-accent-col { color: var(--accent); }
+.text-teal { color: var(--teal); }
+.text-blue { color: var(--blue); }
+.text-green { color: var(--green); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 14px 24px; border-radius: var(--radius-full);
+  font-size: 15px; font-weight: 700; border: none; cursor: pointer;
+  text-decoration: none; transition: all 0.2s ease; white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.12); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+}
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-elevated); }
+
+.btn-sm { padding: 10px 18px; font-size: 13px; }
+.btn-lg { padding: 16px 32px; font-size: 17px; }
+.btn-icon { padding: 10px; border-radius: var(--radius-md); }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+.card-elevated { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+
+/* ============================================================
+   BADGES & TAGS
+   ============================================================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-glow-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.badge-teal { background: var(--teal-glow); color: var(--teal); }
+.badge-green { background: var(--green-glow); color: var(--green); }
+.badge-blue { background: var(--blue-glow); color: var(--blue); }
+
+/* ============================================================
+   NAVBAR (top sticky)
+   ============================================================ */
+.app-navbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13, 13, 15, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.navbar-logo { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; color: var(--text-primary); }
+.navbar-logo span { color: var(--accent); }
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(20, 20, 22, 0.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 8px 0 env(safe-area-inset-bottom, 8px);
+}
+
+.bottom-nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 4px; padding: 6px 8px; cursor: pointer; text-decoration: none;
+  transition: all 0.2s;
+  color: var(--text-muted); font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bottom-nav-item.active { color: var(--accent); }
+.bottom-nav-item svg { width: 22px; height: 22px; }
+.bottom-nav-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
+
+/* ============================================================
+   DASHBOARD LAYOUT
+   ============================================================ */
+.dashboard-layout {
+  min-height: 100vh;
+  padding-bottom: 80px; /* bottom nav space */
+}
+
+.dashboard-page {
+  max-width: 480px; margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+/* ============================================================
+   PROGRESS RINGS
+   ============================================================ */
+.ring-container { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.ring-svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--bg-elevated); }
+.ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+
+/* ============================================================
+   METRIC CARD
+   ============================================================ */
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.metric-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.metric-value { font-size: 20px; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.metric-unit { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.metric-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.metric-progress { margin-top: 8px; height: 4px; border-radius: 2px; background: var(--bg-elevated); overflow: hidden; }
+.metric-progress-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+
+/* ============================================================
+   WORKOUT CARD
+   ============================================================ */
+.workout-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  position: relative; overflow: hidden;
+}
+.workout-card::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,69,0,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   EXERCISE CARD
+   ============================================================ */
+.exercise-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  transition: all 0.2s;
+}
+.exercise-card:hover { border-color: rgba(255,69,0,0.2); background: var(--bg-card-hover); }
+.exercise-card.completed { opacity: 0.6; border-color: var(--green); background: rgba(34,197,94,0.05); }
+.exercise-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--text-secondary);
+  flex-shrink: 0; margin-top: 2px;
+}
+.exercise-num.done { background: var(--green); color: #fff; border-color: var(--green); }
+.exercise-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.exercise-detail { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.exercise-muscle { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--teal); margin-top: 5px; }
+
+/* ============================================================
+   STREAK / CONSISTENCY MAP
+   ============================================================ */
+.consistency-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.consistency-dot {
+  aspect-ratio: 1; border-radius: 3px;
+  background: var(--bg-elevated);
+  transition: all 0.2s;
+}
+.consistency-dot.active { background: var(--teal); }
+.consistency-dot.accent { background: var(--accent); }
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress-bar { height: 6px; border-radius: 3px; background: var(--bg-elevated); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+/* ============================================================
+   STREAK BANNER
+   ============================================================ */
+.streak-banner {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  position: relative; overflow: hidden;
+}
+.streak-banner::before {
+  content: ''; position: absolute;
+  top: -20px; right: -20px;
+  width: 100px; height: 100px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.streak-avatars { display: flex; }
+.streak-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; margin-left: -6px;
+}
+.streak-avatar:first-child { margin-left: 0; }
+
+/* ============================================================
+   VITALITY SCORE RING
+   ============================================================ */
+.vitality-ring { position: relative; width: 120px; height: 120px; }
+.vitality-score { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vitality-num { font-size: 32px; font-weight: 900; color: var(--text-primary); line-height: 1; }
+.vitality-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+.onboarding-container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 20px;
+}
+.onboarding-progress {
+  width: 100%; max-width: 480px;
+  height: 4px; background: var(--bg-elevated); border-radius: 2px;
+  margin-bottom: 32px; overflow: hidden;
+}
+.onboarding-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 2px; transition: width 0.4s ease;
+}
+.onboarding-card {
+  width: 100%; max-width: 480px;
+}
+.onboarding-step { display: none; }
+.onboarding-step.active { display: block; }
+
+.option-btn {
+  width: 100%; padding: 16px 20px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-primary); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; text-align: left;
+  display: flex; align-items: center; gap: 12px;
+}
+.option-btn:hover { border-color: rgba(255,69,0,0.4); background: var(--bg-card-hover); }
+.option-btn.selected { border-color: var(--accent); background: var(--accent-glow-soft); color: var(--accent); }
+
+.checkbox-btn {
+  padding: 12px 16px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-secondary); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.checkbox-btn:hover { border-color: rgba(255,69,0,0.4); }
+.checkbox-btn.selected { border-color: var(--accent); background: var(--accent-glow-soft); color: var(--accent); }
+
+/* Number stepper */
+.stepper { display: flex; align-items: center; gap: 20px; }
+.stepper-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  color: var(--text-primary); font-size: 20px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.stepper-btn:hover { background: var(--accent); border-color: var(--accent); }
+.stepper-value { font-size: 32px; font-weight: 900; color: var(--text-primary); min-width: 60px; text-align: center; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-sheet {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 24px 20px;
+  width: 100%; max-width: 480px;
+  max-height: 80vh; overflow-y: auto;
+}
+.modal-handle {
+  width: 40px; height: 4px; border-radius: 2px;
+  background: var(--bg-elevated); margin: 0 auto 20px;
+}
+
+/* ============================================================
+   ACHIEVEMENT BADGE
+   ============================================================ */
+.achievement {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center;
+}
+.achievement-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+}
+.achievement-icon.earned { border-color: var(--yellow); background: rgba(234,179,8,0.15); }
+.achievement-label { font-size: 10px; color: var(--text-muted); font-weight: 600; max-width: 64px; text-align: center; }
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.section-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.section-link { font-size: 12px; color: var(--accent); font-weight: 600; text-decoration: none; }
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.input-field {
+  width: 100%; padding: 14px 16px;
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 14px; outline: none; transition: border-color 0.2s;
+}
+.input-field:focus { border-color: var(--accent); }
+.input-field::placeholder { color: var(--text-muted); }
+.input-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ============================================================
+   LOADING STATES
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-elevated) 50%, var(--bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--bg-elevated);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   TIMER (workout screen)
+   ============================================================ */
+.timer-display {
+  font-size: 72px; font-weight: 900; color: var(--text-primary);
+  font-variant-numeric: tabular-nums; letter-spacing: -2px;
+  text-align: center;
+}
+.timer-ring { position: relative; }
+
+/* ============================================================
+   NUTRITION MACROS
+   ============================================================ */
+.macro-pill {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--border);
+  flex: 1;
+}
+.macro-val { font-size: 22px; font-weight: 800; }
+.macro-name { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.macro-unit { font-size: 10px; color: var(--text-muted); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+.gap-3 { gap: 12px; }
+.gap-2 { gap: 8px; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.w-full { width: 100%; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 var(--accent-glow); } 50% { box-shadow: 0 0 20px 8px var(--accent-glow); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.animate-fade-in { animation: fadeIn 0.4s ease both; }
+.animate-slide-up { animation: slideUp 0.3s ease both; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 2px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  .dashboard-page { padding: 12px 12px 20px; }
+}
